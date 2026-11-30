@@ -249,7 +249,7 @@ dialog::backdrop{background:#192a2190}
 }
 @media(max-width:640px){
   .page-head{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:11px}.topbar{padding:0 10px}.top-actions{gap:6px}
-  .workspace-name{font-size:11px;gap:5px}.demo-tag{font-size:10px}.top-login{font-size:11px;padding:6px}.top-login svg,.account-link>span:last-child{display:none}
+  .workspace-name{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.workspace-name i{display:inline-block;margin:0 4px}.top-actions{flex-shrink:0}.demo-tag{font-size:10px}.top-login{font-size:11px;padding:6px}.top-login svg,.account-link>span:last-child{display:none}
   .mobile-switch{display:flex;background:var(--tint);border-radius:9px;padding:3px;gap:3px;margin-bottom:9px}
   .planner-grid{grid-template-columns:minmax(0,1fr)}
   .mobile-all .map-card,.mobile-all .results-card,.mobile-map .config,.mobile-map .results-card,.mobile-results .planner-grid{display:none}
