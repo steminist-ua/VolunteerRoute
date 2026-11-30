@@ -1,0 +1,3 @@
+https://download.geofabrik.de/europe/ukraine-latest.osm.pbf
+2026-11-30T19:56:32Z
+f08a36ddb080802cb7e18c9763e6fffb78247df409109dc0128fbfb9a601e27f  deploy/signals/ua.sqlite3
