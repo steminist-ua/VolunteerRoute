@@ -1,0 +1,12 @@
+flowchart TD
+  vol["Волонтер або координатор"]
+  web["VolunteerRoute"]
+  osm["OpenStreetMap і геокодер"]
+  val["Valhalla"]
+  admin["Адміністратор"]
+  mail["Resend"]
+  vol -->|"планує доставку"| web
+  web -->|"запит адрес"| osm
+  web -->|"запит дороги"| val
+  admin -->|"керує статусами"| web
+  web -->|"лист відновлення"| mail

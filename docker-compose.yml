@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.5
+    environment:
+      POSTGRES_DB: volunteer
+      POSTGRES_USER: volunteer
+      POSTGRES_PASSWORD: local-dev-only
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U volunteer"]
+      interval: 4s
+      timeout: 3s
+      retries: 10
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://volunteer:local-dev-only@postgres/volunteer
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      VALHALLA_URL: ${VALHALLA_URL:-}
+      GEOCODER_URL: ${GEOCODER_URL:-}
+      GEOCODER_AGENT: ${GEOCODER_AGENT:-VolunteerRoute}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres:

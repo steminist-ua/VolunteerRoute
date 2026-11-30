@@ -1,0 +1,23 @@
+classDiagram
+  class Service {
+    +dispatch()
+    +route_calculation()
+    +manage()
+  }
+  class DB {
+    +migrate()
+    +connect()
+  }
+  class Graph {
+    +snap()
+    +path()
+    +candidates()
+  }
+  class Edge {
+    +start · end
+    +meters · seconds
+    +surface · signal
+  }
+  Service --> DB : зберігає
+  Service --> Graph : подає точки
+  Graph --> Edge : містить

@@ -1,0 +1,16 @@
+flowchart TD
+  ui["SPA React"]
+  api["FastAPI / WSGI"]
+  service["Сервіси застосунку"]
+  routing["Модуль маршруту"]
+  db["Репозиторій SQL"]
+  geo["Геокодування"]
+  val["Граф / Valhalla"]
+  exports["Автентифікація та експорт"]
+  ui -->|"REST"| api
+  api -->|"оброблення"| service
+  service -->|"розрахунок"| routing
+  service -->|"запит за власником"| db
+  service -->|"адреса"| geo
+  routing -->|"дорожні дані"| val
+  service -->|"сесія та файли"| exports

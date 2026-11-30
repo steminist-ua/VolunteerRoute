@@ -1,0 +1,14 @@
+flowchart TD
+  browser["Браузер"]
+  pages["GitHub Pages"]
+  render["Render · FastAPI"]
+  val["Сервер Valhalla"]
+  pg["PostgreSQL / PostGIS"]
+  resend["Resend"]
+  tiles["Картографічний сервер"]
+  browser -->|"HTTPS · assets"| pages
+  browser -->|"HTTPS · REST"| render
+  browser -->|"HTTPS · тайли"| tiles
+  render -->|"приватні або HTTPS-запити"| val
+  render -->|"SQL · TLS"| pg
+  render -->|"HTTPS"| resend

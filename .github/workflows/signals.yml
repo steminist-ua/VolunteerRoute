@@ -1,0 +1,36 @@
+name: Prepare Ukraine traffic signals
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prepare-ukraine-signals
+jobs:
+  index:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install --no-install-recommends -y osmium-tool
+      - name: Build validated index
+        run: |
+          input_url='https://download.geofabrik.de/europe/ukraine-latest.osm.pbf'
+          curl --fail --retry 2 --location "$input_url" --output "$RUNNER_TEMP/ua.osm.pbf"
+          osmium tags-filter "$RUNNER_TEMP/ua.osm.pbf" n/highway=traffic_signals -o "$RUNNER_TEMP/signals.osm"
+          python3 data/scripts/import_signals.py "$RUNNER_TEMP/signals.osm" "$RUNNER_TEMP/ua.sqlite3"
+          python3 - <<'PYTHON'
+          import os, sqlite3
+          from pathlib import Path
+          with sqlite3.connect(Path(os.environ["RUNNER_TEMP"])/"ua.sqlite3") as db:
+              assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+              assert db.execute("SELECT COUNT(*) FROM signals").fetchone()[0] > 0
+          PYTHON
+          cp "$RUNNER_TEMP/ua.sqlite3" deploy/signals/ua.sqlite3
+          printf '%s\n' "$input_url" "$(date -u +%FT%TZ)" > deploy/signals/snapshot.txt
+          sha256sum deploy/signals/ua.sqlite3 >> deploy/signals/snapshot.txt
+      - name: Save index
+        run: |
+          git add --force deploy/signals/ua.sqlite3 deploy/signals/snapshot.txt
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Update Ukraine traffic signals"
+          git push

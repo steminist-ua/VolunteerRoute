@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant ui as Планувальник
+  participant api as Сервіс
+  participant route as Граф або Valhalla
+  participant db as SQL
+  ui->>api: Передати точки та ваги
+  api->>route: Знайти варіанти для кожної пари
+  route->>api: Повернути дорожні відрізки
+  api->>db: Записати підсумок в історію
+  api->>ui: Геометрія, оцінки, повнота

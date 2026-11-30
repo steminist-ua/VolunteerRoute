@@ -1,0 +1,12 @@
+sequenceDiagram
+  participant user as Користувач
+  participant ui as SPA
+  participant api as Сервіс сесій
+  participant db as SQL
+  user->>ui: Увести email і пароль
+  ui->>api: POST /auth/login
+  api->>db: Знайти профіль та хеш
+  db->>api: Профіль
+  api->>db: Записати хеш сесії
+  api->>ui: Повернути Bearer-токен
+  ui->>user: Відкрити планувальник

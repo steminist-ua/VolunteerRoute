@@ -1,0 +1,25 @@
+erDiagram
+  USERS ||--o{ SESSIONS : "володіє"
+  USERS ||--o{ RESETS : "може отримати"
+  USERS ||--o{ ITEMS : "має"
+  USERS {
+    text id PK
+    text email UK
+    text role
+  }
+  SESSIONS {
+    text token PK
+    text owner FK
+    bigint expires
+  }
+  RESETS {
+    text token PK
+    text owner FK
+    bigint expires
+  }
+  ITEMS {
+    text id PK
+    text owner FK
+    text payload
+    geometry route_geometry
+  }
