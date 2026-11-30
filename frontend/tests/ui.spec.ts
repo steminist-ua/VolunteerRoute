@@ -23,7 +23,7 @@ test("demo, visual states, viewport widths and themes",async({page})=>{
   await page.getByRole("button",{name:/Альтернатива 1/}).click();
   await expect(page.getByRole("button",{name:/Альтернатива 1/})).toHaveAttribute("aria-pressed","true");
   await snapshot(page,"07-alternatives");
-  await page.getByRole("button",{name:"Критерії"}).click();
+  await page.getByRole("button",{name:"Критерії",exact:true}).click();
   await expect(page.getByRole("slider",{name:"Час руху"})).toBeVisible();
   await snapshot(page,"06-criteria");
   await page.getByLabel("Навчальний сценарій").selectOption("region");
