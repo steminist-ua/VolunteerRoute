@@ -46,7 +46,10 @@ def request_leg(start,stop,preference,alternatives):
     if alternatives:
         body["alternative_routes"]={"target_count":3,"share_factor":0.75,"weight_factor":1.5}
     try:
-        response=fetch_json(DIRECTIONS,body,{"Authorization":os.environ["HEIGIT_API_KEY"]})
+        response=fetch_json(DIRECTIONS,body,{
+            "Authorization":os.environ["HEIGIT_API_KEY"],
+            "Accept":"application/geo+json, application/json;q=0.9",
+        })
     except NoRoute:
         if alternatives:
             return request_leg(start,stop,preference,False)
