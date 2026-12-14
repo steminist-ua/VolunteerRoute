@@ -4,12 +4,16 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 from heapq import heappop, heappush
 import math
+import logging
 import json
 import os
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 from .signals import attach_signals
+
+logger = logging.getLogger(__name__)
 
 PROFILES = {
     "short": ("Найкоротший", [100, 0, 0, 0]),
@@ -135,10 +139,13 @@ def fetch_json(url, payload=None, headers=None):
         with urlopen(request, timeout=12) as response:
             return json.loads(response.read(16_000_000))
     except HTTPError as exc:
+        logger.warning("Upstream %s returned HTTP %s", urlsplit(url).hostname, exc.code)
         if exc.code in (400, 404, 422) and payload is not None:
             raise NoRoute("Рушій не знайшов шлях між заданими точками.") from exc
         raise ProviderUnavailable("Зовнішній сервіс тимчасово не відповідає.") from exc
     except (URLError, OSError, ValueError) as exc:
+        cause = exc.reason if isinstance(exc, URLError) else exc
+        logger.warning("Upstream %s failed (%s)", urlsplit(url).hostname, type(cause).__name__)
         raise ProviderUnavailable("Зовнішній сервіс тимчасово не відповідає.") from exc
 
 def polyline(encoded):
